@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <defs>
+    <clipPath id="card"><rect width="1200" height="400" rx="16"/></clipPath>
+    <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb21e" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffb21e" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffb21e" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#card)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">
+    <rect width="1200" height="400" fill="#0c0b0a"/>
+    <rect width="1200" height="40" fill="#17140f"/>
+    <circle cx="26" cy="20" r="6" fill="#ff6a3d"/><circle cx="46" cy="20" r="6" fill="#ffb21e"/><circle cx="66" cy="20" r="6" fill="#8a7a5c"/>
+    <text x="600.0" y="26" text-anchor="middle" font-size="13" letter-spacing="3" fill="#8a7a5c">XOMWARE // ORIGIN</text>
+    <clipPath id="l0"><rect x="69.68" y="74" height="26" width="0"><animate attributeName="width" values="0;0;69;69;0" keyTimes="0;0.0273;0.0395;0.96;1" dur="22s" repeatCount="indefinite"/></rect></clipPath>
+    <text x="48" y="92" fill="#ff6a3d" opacity="0">$<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.0223;0.0273;0.96;1" dur="22s" repeatCount="indefinite"/></text>
+    <text x="69.68" y="92" fill="#e9dcc3" clip-path="url(#l0)">whoami</text>
+    <clipPath id="l1"><rect x="48" y="104" height="26" width="0"><animate attributeName="width" values="0;0;470;470;0" keyTimes="0;0.0623;0.0645;0.96;1" dur="22s" repeatCount="indefinite"/></rect></clipPath>
+    <text x="48" y="122" fill="#8a7a5c" clip-path="url(#l1)">dom  ·  software engineer  ·  charlotte, nc</text>
+    <clipPath id="l2"><rect x="69.68" y="134" height="26" width="0"><animate attributeName="width" values="0;0;242;242;0" keyTimes="0;0.0805;0.1255;0.96;1" dur="22s" repeatCount="indefinite"/></rect></clipPath>
+    <text x="48" y="152" fill="#ff6a3d" opacity="0">$<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.0755;0.0805;0.96;1" dur="22s" repeatCount="indefinite"/></text>
+    <text x="69.68" y="152" fill="#e9dcc3" clip-path="url(#l2)">cat xomware/origin.txt</text>
+    <clipPath id="l3"><rect x="48" y="164" height="26" width="0"><animate attributeName="width" values="0;0;730;730;0" keyTimes="0;0.1482;0.1505;0.96;1" dur="22s" repeatCount="indefinite"/></rect></clipPath>
+    <text x="48" y="182" fill="#e9dcc3" clip-path="url(#l3)">Xomware started in high school, as a project my AP Computer Science</text>
+    <clipPath id="l4"><rect x="48" y="194" height="26" width="0"><animate attributeName="width" values="0;0;774;774;0" keyTimes="0;0.1664;0.1686;0.96;1" dur="22s" repeatCount="indefinite"/></rect></clipPath>
+    <text x="48" y="212" fill="#e9dcc3" clip-path="url(#l4)">teacher gave us. It's where coding stuck. I've kept building on it ever</text>
+    <clipPath id="l5"><rect x="48" y="224" height="26" width="0"><animate attributeName="width" values="0;0;730;730;0" keyTimes="0;0.1845;0.1868;0.96;1" dur="22s" repeatCount="indefinite"/></rect></clipPath>
+    <text x="48" y="242" fill="#e9dcc3" clip-path="url(#l5)">since, and kept the name too: youthful, a little childish, and pure</text>
+    <clipPath id="l6"><rect x="48" y="254" height="26" width="0"><animate attributeName="width" values="0;0;253;253;0" keyTimes="0;0.2027;0.2050;0.96;1" dur="22s" repeatCount="indefinite"/></rect></clipPath>
+    <text x="48" y="272" fill="#e9dcc3" clip-path="url(#l6)">high school creativity.</text>
+    <clipPath id="l7"><rect x="69.68" y="284" height="26" width="0"><animate attributeName="width" values="0;0;253;253;0" keyTimes="0;0.2209;0.2680;0.96;1" dur="22s" repeatCount="indefinite"/></rect></clipPath>
+    <text x="48" y="302" fill="#ff6a3d" opacity="0">$<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.2159;0.2209;0.96;1" dur="22s" repeatCount="indefinite"/></text>
+    <text x="69.68" y="302" fill="#e9dcc3" clip-path="url(#l7)">ls xomware/apps | wc -l</text>
+    <clipPath id="l8"><rect x="48" y="314" height="26" width="0"><animate attributeName="width" values="0;0;362;362;0" keyTimes="0;0.2907;0.2930;0.96;1" dur="22s" repeatCount="indefinite"/></rect></clipPath>
+    <text x="48" y="332" fill="#ffb21e" clip-path="url(#l8)">12+  live, from idea to App Store</text>
+    <text x="48" y="362" fill="#ff6a3d" opacity="0">$<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.3089;0.3099;0.96;1" dur="22s" repeatCount="indefinite"/></text><rect x="69.68" y="346" width="10.84" height="18" fill="#ffb21e"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>
+    <rect x="0" y="-80" width="1200" height="80" fill="url(#scan)">
+      <animate attributeName="y" values="-80;400" dur="5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>

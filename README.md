@@ -4,6 +4,10 @@ I build software end to end: web and iOS apps, the APIs behind them, and the clo
 
 Outside work I build apps I actually use, under the [Xomware](https://xomware.com) name. Most run Angular or SwiftUI up front and Python on AWS Lambda behind, with Terraform and GitHub Actions doing the deploys.
 
+### Why "Xomware"
+
+<img alt="Terminal: Xomware started in high school as a project from my AP Computer Science teacher, and I kept the name" src="assets/origin.svg" width="100%">
+
 <table>
   <tr>
     <td>
@@ -12,9 +16,10 @@ Outside work I build apps I actually use, under the [Xomware](https://xomware.co
     </td>
     <td><b>Me</b><br><sub>site + LinkedIn</sub></td>
     <td>
-      <a href="https://xomware.com"><img src="assets/icons/xomware.svg" width="32" alt="Xomware"></a>
+      <a href="https://xomware.com"><img src="assets/icons/xomware.svg" width="32" alt="xomware.com"></a>
+      <a href="https://github.com/Xomware"><img src="https://github.com/Xomware.png?size=64" width="32" alt="Xomware GitHub org"></a>
     </td>
-    <td><b>Xomware</b><br><sub>full app directory</sub></td>
+    <td><b>Xomware</b><br><sub>app directory + GitHub org</sub></td>
     <td>
       <a href="https://github.com/DominickGiordano"><img src="assets/icons/github.svg" width="32" alt="DominickGiordano on GitHub"></a>
     </td>
@@ -39,6 +44,6 @@ Outside work I build apps I actually use, under the [Xomware](https://xomware.co
 **Building with:** TypeScript · Python · Swift · Angular · React · SwiftUI · FastAPI · AWS Lambda + DynamoDB · Terraform · GitHub Actions
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/domgiordano/domgiordano/output/pacman-contribution-graph-dark.svg">
-  <img alt="Pac-Man eating the contribution graph" src="https://raw.githubusercontent.com/domgiordano/domgiordano/output/pacman-contribution-graph.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/domgiordano/domgiordano/output/snake-dark.svg">
+  <img alt="Snake eating the contribution graph" src="https://raw.githubusercontent.com/domgiordano/domgiordano/output/snake.svg" width="100%">
 </picture>
