@@ -59,6 +59,22 @@ def cube(w, d, z, colours):
     return poly(left, colours[1]) + poly(right, colours[2]) + poly(top, colours[0])
 
 
+def counter(total, fill, x, y):
+    """The total ticks up alongside the towers, holds, then resets with them. Discrete frames: SVG can't tween text."""
+    frames, n = [], 24
+    for i in range(1, n + 1):
+        p = i / n
+        value = round(total * (1 - (1 - p) ** 3))
+        start = 0.02 + 0.45 * (i - 1) / n
+        end = 0.02 + 0.45 * i / n if i < n else 0.95
+        frames.append(
+            f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="84" font-weight="800" letter-spacing="-3" fill="{fill}" opacity="0">'
+            f'{value:,}<animate attributeName="opacity" values="0;1;0" keyTimes="0;{start:.4f};{end:.4f}" calcMode="discrete" '
+            f'dur="{CYCLE}s" repeatCount="indefinite"/></text>'
+        )
+    return "".join(frames)
+
+
 def streak(days):
     best = run = 0
     for day in days:
@@ -95,6 +111,7 @@ def render(cal):
         )
         if day is busiest:
             x, y = point(w + 0.5, d + 0.5, z)
+            lift = min(100, y - 14)
             # Appears once its tower has landed, and clears with the rest at the end of the loop.
             t1 = t0 + 0.05
             marker = (
@@ -103,9 +120,9 @@ def render(cal):
                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="none" stroke="{CYAN}" stroke-width="2">'
                 f'<animate attributeName="r" values="4;22" dur="1.6s" repeatCount="indefinite"/>'
                 f'<animate attributeName="opacity" values="0.9;0" dur="1.6s" repeatCount="indefinite"/></circle>'
-                f'<line x1="{x:.1f}" y1="{y - 6:.1f}" x2="{x:.1f}" y2="{y - 76:.1f}" stroke="{CYAN}" stroke-dasharray="2 3"/>'
-                f'<rect x="{x - 58:.1f}" y="{y - 100:.1f}" width="116" height="24" rx="12" fill="{BG}" stroke="{CYAN}"/>'
-                f'<text x="{x:.1f}" y="{y - 83:.1f}" text-anchor="middle" font-family="{MONO}" font-size="12" letter-spacing="1.5" fill="{CYAN}">'
+                f'<line x1="{x:.1f}" y1="{y - 6:.1f}" x2="{x:.1f}" y2="{y - lift + 24:.1f}" stroke="{CYAN}" stroke-dasharray="2 3"/>'
+                f'<rect x="{x - 58:.1f}" y="{y - lift:.1f}" width="116" height="24" rx="12" fill="{BG}" stroke="{CYAN}"/>'
+                f'<text x="{x:.1f}" y="{y - lift + 17:.1f}" text-anchor="middle" font-family="{MONO}" font-size="12" letter-spacing="1.5" fill="{CYAN}">'
                 f'{n} IN A DAY</text></g>'
             )
 
@@ -129,8 +146,8 @@ def render(cal):
     {"".join(towers)}
     {marker}
     <text x="56" y="118" font-family="{MONO}" font-size="13" letter-spacing="3" fill="{CYAN}">THE LAST YEAR, IN COMMITS</text>
-    <text x="52" y="200" font-family="{FONT}" font-size="84" font-weight="800" letter-spacing="-3" fill="url(#num)">{total}</text>
-    <text x="56" y="236" font-family="{FONT}" font-size="20" fill="{MUTED}">contributions</text>
+    {counter(cal["totalContributions"], "url(#num)", 52, 200)}
+    <text x="56" y="236" font-family="{FONT}" font-size="20" fill="{MUTED}">contributions and counting…</text>
     <g font-family="{MONO}" font-size="14" fill="{INK}">
       <text x="56" y="300"><tspan fill="{CYAN}">▲</tspan>  busiest day · {busy_day} · {busiest["contributionCount"]}</text>
       <text x="56" y="330"><tspan fill="{CYAN}">▲</tspan>  longest streak · {streak(days)} days</text>
