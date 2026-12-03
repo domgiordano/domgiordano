@@ -8,7 +8,7 @@ SANS = "'Helvetica Neue', Arial, sans-serif"
 XOMWARE = dict(bg="#0a0a14", tile="#12121f", line="#1f2335", ink="#f4f3ef", muted="#8a8a9a", accent="#00b4d8", glow="#00b4d8")
 
 ROOT = Path(__file__).resolve().parent.parent
-W, H = 960, 170
+W, H = 1040, 170
 CARD_W, CARD_H, GAP = 450, 116, 28
 X0 = (W - 2 * CARD_W - GAP) / 2
 

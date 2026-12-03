@@ -37,30 +37,30 @@ Nights and weekends: apps I actually use, built under [Xomware](https://xomware.
 
 <h2>The apps</h2>
 
-<a href="https://xomify.xomware.com"><img src="assets/tiles/xomify.svg" width="49%" alt="Xomify"></a>
-<a href="https://xomcloud.xomware.com"><img src="assets/tiles/xomcloud.svg" width="49%" alt="XomCloud"></a>
+<a href="https://xomify.xomware.com"><img src="assets/tiles2/xomify.svg" width="45%" alt="Xomify"></a>
+<a href="https://xomcloud.xomware.com"><img src="assets/tiles2/xomcloud.svg" width="45%" alt="XomCloud"></a>
 <br>
-<a href="https://xomper.xomware.com"><img src="assets/tiles/xomper.svg" width="49%" alt="Xomper"></a>
-<a href="https://testflight.apple.com/join/xttcUQwT"><img src="assets/tiles/xomfit.svg" width="49%" alt="XomFit"></a>
+<a href="https://xomper.xomware.com"><img src="assets/tiles2/xomper.svg" width="45%" alt="Xomper"></a>
+<a href="https://testflight.apple.com/join/xttcUQwT"><img src="assets/tiles2/xomfit.svg" width="45%" alt="XomFit"></a>
 <br>
-<a href="https://xomappetit.xomware.com"><img src="assets/tiles/xomappetit.svg" width="49%" alt="Xom Appétit"></a>
-<a href="https://todayinsports.app"><img src="assets/tiles/today-in-sports.svg" width="49%" alt="Today In Sports"></a>
+<a href="https://xomappetit.xomware.com"><img src="assets/tiles2/xomappetit.svg" width="45%" alt="Xom Appétit"></a>
+<a href="https://todayinsports.app"><img src="assets/tiles2/today-in-sports.svg" width="45%" alt="Today In Sports"></a>
 <br>
-<a href="https://armchairjudge.com"><img src="assets/tiles/armchair-judge.svg" width="49%" alt="Armchair Judge"></a>
-<a href="https://curbside.xomware.com"><img src="assets/tiles/curbside.svg" width="49%" alt="Curbside"></a>
+<a href="https://armchairjudge.com"><img src="assets/tiles2/armchair-judge.svg" width="45%" alt="Armchair Judge"></a>
+<a href="https://curbside.xomware.com"><img src="assets/tiles2/curbside.svg" width="45%" alt="Curbside"></a>
 <br>
 
 <sub>Xomify on <a href="https://testflight.apple.com/join/5CQaJ2mB">iOS</a> · Armchair Judge for <a href="https://dwts.armchairjudge.com">DWTS</a> and <a href="https://traitors.armchairjudge.com">The Traitors</a></sub>
 
 <h2>Leagues and pools</h2>
 
-<a href="https://clt.dynasty.xomware.com"><img src="assets/tiles/clt-dynasty.svg" width="49%" alt="CLT Dynasty"></a>
-<a href="https://smirnoff-league.com"><img src="assets/tiles/smirnoff-league.svg" width="49%" alt="Smirnoff League"></a>
+<a href="https://clt.dynasty.xomware.com"><img src="assets/tiles2/clt-dynasty.svg" width="45%" alt="CLT Dynasty"></a>
+<a href="https://smirnoff-league.com"><img src="assets/tiles2/smirnoff-league.svg" width="45%" alt="Smirnoff League"></a>
 <br>
-<a href="https://pickem.xomware.com"><img src="assets/tiles/uncle-mikes-pickem.svg" width="49%" alt="Uncle Mike's Pick Em"></a>
-<a href="https://playoffs.xomware.com"><img src="assets/tiles/reeses.svg" width="49%" alt="Reese's Playoff Challenge"></a>
+<a href="https://pickem.xomware.com"><img src="assets/tiles2/uncle-mikes-pickem.svg" width="45%" alt="Uncle Mike's Pick Em"></a>
+<a href="https://playoffs.xomware.com"><img src="assets/tiles2/reeses.svg" width="45%" alt="Reese's Playoff Challenge"></a>
 <br>
-<a href="https://derby.xomware.com"><img src="assets/tiles/sun-god-derby.svg" width="49%" alt="Sun God Derby"></a>
+<a href="https://derby.xomware.com"><img src="assets/tiles2/sun-god-derby.svg" width="45%" alt="Sun God Derby"></a>
 
 <br>
 

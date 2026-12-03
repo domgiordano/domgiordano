@@ -8,7 +8,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
-W, H = 400, 124
+W, H = 420, 128
 BG, TILE, LINE, INK, MUTED = "#0a0a14", "#12121f", "#1f2335", "#f4f3ef", "#8a8a9a"
 SANS = "'Helvetica Neue', Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
@@ -34,7 +34,7 @@ def tile(i, slug, name, colour, tag, lines):
     icon = "data:image/png;base64," + base64.b64encode((ROOT / "assets" / "apps" / f"{slug}.png").read_bytes()).decode()
     # Stagger every loop by the tile's index so a grid of them never pulses in unison.
     off = f"{-(i * 0.7) % 6:.1f}s"
-    body = "".join(f'<tspan x="112" dy="{0 if j == 0 else 18}">{escape(line)}</tspan>' for j, line in enumerate(lines))
+    body = "".join(f'<tspan x="112" dy="{0 if j == 0 else 20}">{escape(line)}</tspan>' for j, line in enumerate(lines))
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
   <defs>
     <clipPath id="card"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16"/></clipPath>
@@ -61,9 +61,9 @@ def tile(i, slug, name, colour, tag, lines):
       <rect x="22" y="26" width="72" height="72" rx="18" fill="{colour}" opacity="0.25"/>
       <image href="{icon}" x="24" y="28" width="68" height="68" clip-path="url(#icon)" preserveAspectRatio="xMidYMid slice"/>
     </g>
-    <text x="112" y="44" font-family="{SANS}" font-size="20" font-weight="800" letter-spacing="-0.3" fill="{INK}">{escape(name)}</text>
-    <text y="68" font-family="{SANS}" font-size="14" fill="{MUTED}">{body}</text>
-    <text x="112" y="{H - 14}" font-family="{MONO}" font-size="10.5" letter-spacing="1.6" fill="{colour}">{escape(tag)}</text>
+    <text x="112" y="44" font-family="{SANS}" font-size="22" font-weight="800" letter-spacing="-0.4" fill="{INK}">{escape(name)}</text>
+    <text y="70" font-family="{SANS}" font-size="16" fill="{MUTED}">{body}</text>
+    <text x="112" y="{H - 14}" font-family="{MONO}" font-size="12" letter-spacing="1.6" fill="{colour}">{escape(tag)}</text>
     <rect x="0" y="{H - 3}" width="{W}" height="3" fill="{colour}" opacity="0.7"/>
   </g>
   <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16" fill="none" stroke="{LINE}"/>
@@ -71,7 +71,7 @@ def tile(i, slug, name, colour, tag, lines):
 """
 
 
-out = ROOT / "assets" / "tiles"
+out = ROOT / "assets" / "tiles2"
 out.mkdir(exist_ok=True)
 for i, app in enumerate(APPS):
     (out / f"{app[0]}.svg").write_text(tile(i, *app))

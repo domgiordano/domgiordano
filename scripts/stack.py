@@ -7,7 +7,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
-W, H = 960, 276
+W, H = 1040, 276
 BG, TILE, LINE, CYAN, MUTED = "#0a0a14", "#12121f", "#1f2335", "#00b4d8", "#8a8a9a"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 SIZE, PITCH = 92, 128
@@ -35,7 +35,7 @@ def tile(i, name, slug, colour):
         f'<rect width="{SIZE}" height="{SIZE}" rx="16" fill="{TILE}" stroke="{LINE}"/>'
         f'<rect width="{SIZE}" height="3" y="{SIZE - 3}" rx="1.5" fill="{colour}" opacity="0.8"/>'
         f'{glyph(slug, colour)}'
-        f'<text x="{SIZE / 2}" y="{SIZE - 12}" text-anchor="middle" font-family="{MONO}" font-size="11.5" letter-spacing="0.5" fill="{MUTED}">{escape(name)}</text>'
+        f'<text x="{SIZE / 2}" y="{SIZE - 12}" text-anchor="middle" font-family="{MONO}" font-size="12.5" letter-spacing="0.3" fill="{MUTED}">{escape(name)}</text>'
         f"</g>"
     )
 
