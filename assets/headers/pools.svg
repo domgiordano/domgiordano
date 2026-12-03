@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="104" viewBox="0 0 1040 104">
+  <defs>
+    <clipPath id="card"><rect width="1040" height="104" rx="18"/></clipPath>
+    <radialGradient id="light" cx="0.5" cy="0" r="0.7">
+      <stop offset="0" stop-color="#00b4d8" stop-opacity="0.22"/><stop offset="1" stop-color="#00b4d8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00b4d8" stop-opacity="0"/><stop offset="0.5" stop-color="#48cae4"/>
+      <stop offset="1" stop-color="#00b4d8" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-0.6 0;0.6 0;-0.6 0" dur="7s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1040" height="104" fill="#0a0a14"/>
+    <rect width="1040" height="104" fill="url(#light)"/>
+    <text x="520.0" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="3.5" fill="#00b4d8">XOMWARE · 5 LEAGUES + POOLS</text>
+    <text x="520.0" y="74" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="800" letter-spacing="-0.8" fill="#f4f3ef">Leagues and pools</text>
+    <rect x="360.0" y="94" width="320" height="3" rx="1.5" fill="url(#rule)"/>
+  </g>
+</svg>

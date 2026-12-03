@@ -35,7 +35,7 @@ Nights and weekends: apps I actually use, built under [Xomware](https://xomware.
 
 <br><br>
 
-<h2>The apps</h2>
+<img alt="The apps" src="assets/headers/apps.svg" width="90%">
 
 <a href="https://xomify.xomware.com"><img src="assets/tiles2/xomify.svg" width="45%" alt="Xomify"></a>
 <a href="https://xomcloud.xomware.com"><img src="assets/tiles2/xomcloud.svg" width="45%" alt="XomCloud"></a>
@@ -52,7 +52,9 @@ Nights and weekends: apps I actually use, built under [Xomware](https://xomware.
 
 <sub>Xomify on <a href="https://testflight.apple.com/join/5CQaJ2mB">iOS</a> · Armchair Judge for <a href="https://dwts.armchairjudge.com">DWTS</a> and <a href="https://traitors.armchairjudge.com">The Traitors</a></sub>
 
-<h2>Leagues and pools</h2>
+<br><br>
+
+<img alt="Leagues and pools" src="assets/headers/pools.svg" width="90%">
 
 <a href="https://clt.dynasty.xomware.com"><img src="assets/tiles2/clt-dynasty.svg" width="45%" alt="CLT Dynasty"></a>
 <a href="https://smirnoff-league.com"><img src="assets/tiles2/smirnoff-league.svg" width="45%" alt="Smirnoff League"></a>
