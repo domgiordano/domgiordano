@@ -1,17 +1,20 @@
 """Writes dist/now-playing.svg from Xomify's public now-playing endpoint. Run: python3 scripts/now_playing.py"""
 import base64
 import json
+import random
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 API = "https://api.xomify.xomware.com/music/public-now-playing?userId=12146721999"
-W, H = 600, 150
-BG, CARD_LINE, CYAN, PURPLE, INK, MUTED = "#0a0a14", "#1f2335", "#00b4d8", "#9c0abf", "#f4f3ef", "#8a8a9a"
+W, H = 860, 220
+BG, LINE, CYAN, PURPLE, INK, MUTED = "#0a0a14", "#1f2335", "#00b4d8", "#9c0abf", "#f4f3ef", "#8a8a9a"
 FONT = "'Helvetica Neue', Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 ROOT = Path(__file__).resolve().parent.parent
+ART = 140
+ART_X, ART_Y = 48, (H - ART) / 2
 
 
 def fetch(url):
@@ -33,55 +36,73 @@ def clip(text, n):
     return text if len(text) <= n else text[: n - 1].rstrip() + "…"
 
 
-def bars(playing):
-    # Equalizer bounces while a track is playing; when it's the last-played fallback it lies flat and dim.
+def equalizer(playing):
+    # A full-width spectrum along the bottom. Last-played keeps it moving, just lower and slower,
+    # so the card still reads as music without claiming something is playing.
+    rng = random.Random(3)
+    peak, speed = (64, 1.0) if playing else (26, 1.8)
     out = []
-    for i, (lo, hi, dur) in enumerate([(4, 18, 0.9), (6, 24, 0.7), (3, 14, 1.1), (5, 22, 0.8)]):
-        x = 548 + i * 9
-        if playing:
-            anim = (f'<animate attributeName="height" values="{lo};{hi};{lo}" dur="{dur}s" repeatCount="indefinite"/>'
-                    f'<animate attributeName="y" values="{120 - lo};{120 - hi};{120 - lo}" dur="{dur}s" repeatCount="indefinite"/>')
-            out.append(f'<rect x="{x}" y="{120 - lo}" width="5" height="{lo}" rx="1.5" fill="{PURPLE}">{anim}</rect>')
-        else:
-            out.append(f'<rect x="{x}" y="117" width="5" height="3" rx="1.5" fill="{MUTED}" opacity="0.5"/>')
-    return "".join(out)
+    for i in range(72):
+        x = 8 + i * 12
+        lo = rng.uniform(4, 10)
+        hi = rng.uniform(0.35, 1) * peak
+        dur = rng.uniform(0.6, 1.4) * speed
+        out.append(
+            f'<rect x="{x}" y="{H - lo:.1f}" width="7" height="{lo:.1f}" rx="2">'
+            f'<animate attributeName="height" values="{lo:.1f};{hi:.1f};{lo:.1f}" dur="{dur:.2f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="y" values="{H - lo:.1f};{H - hi:.1f};{H - lo:.1f}" dur="{dur:.2f}s" repeatCount="indefinite"/></rect>'
+        )
+    return f'<g fill="url(#eq)" opacity="{0.55 if playing else 0.35}">{"".join(out)}</g>'
 
 
 def card(state):
     track = state.get("track")
     if not track:
         # 'none' from the API: say so rather than leaving an empty card that looks broken.
-        return render("NOTHING ON XOMIFY YET", "No recent plays", "", None, False)
+        return render("XOMIFY · NOTHING PLAYED YET", "Quiet on Xomify", "", None, False)
     art = "data:image/jpeg;base64," + base64.b64encode(fetch(track["albumArt"])).decode()
     playing = state["source"] == "playing" and state["isPlaying"]
-    label = "NOW PLAYING" if playing else f"LAST PLAYED · {ago(state['playedAt'])}" if state.get("playedAt") else "LAST PLAYED"
+    if playing:
+        label = "XOMIFY · NOW PLAYING"
+    elif state.get("playedAt"):
+        label = f"XOMIFY · LAST PLAYED · {ago(state['playedAt'])}"
+    else:
+        label = "XOMIFY · LAST PLAYED"
     return render(label, track["name"], track["artist"], art, playing)
 
 
 def render(label, name, artist, art, playing):
-    cover = (f'<image href="{art}" x="20" y="20" width="110" height="110" clip-path="url(#cover)" preserveAspectRatio="xMidYMid slice"/>'
-             if art else f'<rect x="20" y="20" width="110" height="110" rx="10" fill="{CARD_LINE}"/>')
-    spin = (f'<animateTransform attributeName="transform" type="rotate" from="0 75 75" to="360 75 75" dur="6s" repeatCount="indefinite"/>'
-            if playing else "")
+    icon = "data:image/png;base64," + base64.b64encode((ROOT / "assets" / "apps" / "xomify.png").read_bytes()).decode()
+    cx, cy = ART_X + ART / 2 + 46, H / 2
+    spin = (f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="4s" repeatCount="indefinite"/>'
+            if playing else f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="24s" repeatCount="indefinite"/>')
+    grooves = "".join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#1c1c2a"/>' for r in (60, 52, 44, 36))
+    cover = (f'<image href="{art}" x="{ART_X}" y="{ART_Y}" width="{ART}" height="{ART}" clip-path="url(#cover)" preserveAspectRatio="xMidYMid slice"/>'
+             if art else f'<rect x="{ART_X}" y="{ART_Y}" width="{ART}" height="{ART}" rx="12" fill="{LINE}"/>')
+    tx = ART_X + ART + 120
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
   <defs>
-    <clipPath id="cover"><rect x="20" y="20" width="110" height="110" rx="10"/></clipPath>
-    <clipPath id="card"><rect width="{W}" height="{H}" rx="14"/></clipPath>
-    <radialGradient id="glow" cx="0.15" cy="0.5" r="0.7">
-      <stop offset="0" stop-color="{PURPLE}" stop-opacity="0.28"/><stop offset="1" stop-color="{PURPLE}" stop-opacity="0"/>
+    <clipPath id="cover"><rect x="{ART_X}" y="{ART_Y}" width="{ART}" height="{ART}" rx="12"/></clipPath>
+    <clipPath id="card"><rect width="{W}" height="{H}" rx="18"/></clipPath>
+    <radialGradient id="glow" cx="0.18" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="{PURPLE}" stop-opacity="0.45"/><stop offset="1" stop-color="{PURPLE}" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="eq" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="{PURPLE}"/><stop offset="0.6" stop-color="#6a3de8"/><stop offset="1" stop-color="{CYAN}"/>
+    </linearGradient>
   </defs>
   <g clip-path="url(#card)">
     <rect width="{W}" height="{H}" fill="{BG}"/>
     <rect width="{W}" height="{H}" fill="url(#glow)"/>
-    <g>{spin}<circle cx="75" cy="75" r="60" fill="#05050b" stroke="{CARD_LINE}"/><circle cx="75" cy="75" r="44" fill="none" stroke="#1a1a2e"/></g>
+    {equalizer(playing)}
+    <g>{spin}<circle cx="{cx}" cy="{cy}" r="66" fill="#06060c"/>{grooves}<circle cx="{cx}" cy="{cy}" r="16" fill="{PURPLE}"/><circle cx="{cx}" cy="{cy}" r="3" fill="{BG}"/></g>
+    <rect x="{ART_X - 1}" y="{ART_Y - 1}" width="{ART + 2}" height="{ART + 2}" rx="13" fill="#000" opacity="0.5"/>
     {cover}
-    <text x="152" y="44" font-family="{MONO}" font-size="11" letter-spacing="2.5" fill="{CYAN}">{escape(label)}</text>
-    <text x="152" y="80" font-family="{FONT}" font-size="24" font-weight="700" fill="{INK}">{escape(clip(name, 30))}</text>
-    <text x="152" y="106" font-family="{FONT}" font-size="16" fill="{MUTED}">{escape(clip(artist, 40))}</text>
-    <text x="152" y="128" font-family="{MONO}" font-size="11" letter-spacing="1.5" fill="{MUTED}" opacity="0.7">via Xomify</text>
-    {bars(playing)}
-    <rect width="{W}" height="{H}" rx="14" fill="none" stroke="{CARD_LINE}"/>
+    <image href="{icon}" x="{tx}" y="44" width="22" height="22" clip-path="inset(0 round 5px)"/>
+    <text x="{tx + 32}" y="60" font-family="{MONO}" font-size="12" letter-spacing="2.5" fill="{CYAN}">{escape(label)}</text>
+    <text x="{tx}" y="108" font-family="{FONT}" font-size="34" font-weight="800" letter-spacing="-0.5" fill="{INK}">{escape(clip(name, 26))}</text>
+    <text x="{tx}" y="140" font-family="{FONT}" font-size="19" fill="{MUTED}">{escape(clip(artist, 40))}</text>
+    <rect width="{W}" height="{H}" rx="18" fill="none" stroke="{LINE}"/>
   </g>
 </svg>
 """

@@ -1,4 +1,4 @@
-"""Writes assets/origin.svg, a terminal that types out the Xomware origin story. Run: python3 scripts/origin.py"""
+"""Writes assets/origin-xomware.svg, a terminal that types out the Xomware origin story. Run: python3 scripts/origin.py"""
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -75,4 +75,4 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 """
 
 root = Path(__file__).resolve().parent.parent
-(root / "assets" / "origin.svg").write_text(svg)
+(root / "assets" / "origin-xomware.svg").write_text(svg)

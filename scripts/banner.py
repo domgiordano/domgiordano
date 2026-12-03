@@ -1,4 +1,4 @@
-"""Writes assets/banner.svg: the xomware.com factory floor, app crates on a belt under the Xomware X.
+"""Writes assets/banner-xomware.svg: the xomware.com factory floor, app crates on a belt under the Xomware X.
 
 Run: python3 scripts/banner.py. Images are inlined as data URIs because GitHub's image proxy
 blocks anything an SVG fetches on its own.
@@ -140,4 +140,4 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 </svg>
 """
 
-(ROOT / "assets" / "banner.svg").write_text(svg)
+(ROOT / "assets" / "banner-xomware.svg").write_text(svg)
