@@ -2,7 +2,7 @@
 
 I build software end to end: web and iOS apps, the APIs behind them, and the cloud infrastructure they run on. Day job is Senior Software Engineer at [Lumist Labs](https://lumistlabs.ai) (work account: [@DominickGiordano](https://github.com/DominickGiordano)).
 
-Outside work I build apps I actually use, under the [Xomware](https://xomware.com) name. Most run Angular or SwiftUI up front and Python on AWS Lambda behind, with Terraform and GitHub Actions doing the deploys.
+Outside work I build apps I actually use, under the [Xomware](https://xomware.com) name. Web, iOS and the backends behind them, deployed across AWS, Azure and Google Cloud with Terraform.
 
 <table>
   <tr>
@@ -54,7 +54,7 @@ Outside work I build apps I actually use, under the [Xomware](https://xomware.co
 | <img src="assets/apps/reeses.png" width="36"> | [Reese's Playoff Challenge](https://playoffs.xomware.com) | Draft one player per playoff team and ride them through January. |
 | <img src="assets/apps/sun-god-derby.png" width="36"> | [Sun God Derby](https://derby.xomware.com) | Grant's annual Kentucky Derby pool. Tail or fade his picks. |
 
-**Building with:** TypeScript · Python · Swift · Angular · React · SwiftUI · FastAPI · AWS Lambda + DynamoDB · Terraform · GitHub Actions
+**Building with:** TypeScript · Python · Java · Swift · SQL · Angular · React · SwiftUI · FastAPI · Node.js · AWS · Azure · Google Cloud · Terraform · Docker · Claude API
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/domgiordano/domgiordano/output/snake-dark.svg">
