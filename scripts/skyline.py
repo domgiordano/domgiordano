@@ -95,14 +95,18 @@ def render(cal):
         )
         if day is busiest:
             x, y = point(w + 0.5, d + 0.5, z)
+            # Appears once its tower has landed, and clears with the rest at the end of the loop.
+            t1 = t0 + 0.05
             marker = (
+                f'<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{t1:.3f};{t1 + 0.02:.3f};0.95;1" '
+                f'dur="{CYCLE}s" repeatCount="indefinite"/>'
                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="none" stroke="{CYAN}" stroke-width="2">'
                 f'<animate attributeName="r" values="4;22" dur="1.6s" repeatCount="indefinite"/>'
                 f'<animate attributeName="opacity" values="0.9;0" dur="1.6s" repeatCount="indefinite"/></circle>'
                 f'<line x1="{x:.1f}" y1="{y - 6:.1f}" x2="{x:.1f}" y2="{y - 76:.1f}" stroke="{CYAN}" stroke-dasharray="2 3"/>'
                 f'<rect x="{x - 58:.1f}" y="{y - 100:.1f}" width="116" height="24" rx="12" fill="{BG}" stroke="{CYAN}"/>'
                 f'<text x="{x:.1f}" y="{y - 83:.1f}" text-anchor="middle" font-family="{MONO}" font-size="12" letter-spacing="1.5" fill="{CYAN}">'
-                f'{n} IN A DAY</text>'
+                f'{n} IN A DAY</text></g>'
             )
 
     busy_day = date.fromisoformat(busiest["date"]).strftime("%b %-d")
