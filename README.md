@@ -1,12 +1,8 @@
-<img alt="DOMINICK GIORDANO on an LED sign, with a Xomware ticker" src="assets/banner.svg" width="100%">
+<img alt="Dominick Giordano: Xomware app icons riding a conveyor belt under the Xomware X" src="assets/banner.svg" width="100%">
 
 I build software end to end: web and iOS apps, the APIs behind them, and the cloud infrastructure they run on. Day job is Senior Software Engineer at [Lumist Labs](https://lumistlabs.ai) (work account: [@DominickGiordano](https://github.com/DominickGiordano)).
 
 Outside work I build apps I actually use, under the [Xomware](https://xomware.com) name. Most run Angular or SwiftUI up front and Python on AWS Lambda behind, with Terraform and GitHub Actions doing the deploys.
-
-### Why "Xomware"
-
-<img alt="Terminal: Xomware started in high school as a project from my AP Computer Science teacher, and I kept the name" src="assets/origin.svg" width="100%">
 
 <table>
   <tr>
@@ -27,19 +23,36 @@ Outside work I build apps I actually use, under the [Xomware](https://xomware.co
   </tr>
 </table>
 
-### Xomware apps
+### Why "Xomware"
 
-| App | | What it does |
-| --- | --- | --- |
-| [Xomify](https://xomify.xomware.com) | Web + iOS | Spotify stats, wrapped your way. Top songs, artists and genres. |
-| [Xomper](https://xomper.xomware.com) | Web | Fantasy football analytics for dynasty leagues. |
-| [XomFit](https://testflight.apple.com/join/xttcUQwT) | iOS (TestFlight) | Social lifting tracker with AI workout plans. |
-| [XomCloud](https://xomcloud.xomware.com) | Web | Your SoundCloud library, organized. |
-| [Xom Appétit](https://xomappetit.xomware.com) | Web | Home-cooking tracker with recipes, ingredients and macros. |
-| [Armchair Judge](https://armchairjudge.com) | Web | Score TV competitions blind, then compare with the panel. |
-| [CLT Dynasty](https://clt.dynasty.xomware.com) | Web | A dynasty league's home: live scores, playoffs and AI recaps. |
-| [Curbside](https://curbside.xomware.com) | Web | Remember who lives where on your street, on a map you can share. |
-| [Uncle Mike's Pick Em](https://pickem.xomware.com) | Web | NFL confidence picks, a Game of the Week and a death pool. |
+<img alt="Terminal: Xomware started in high school as a project from my AP Computer Science teacher, and I kept the name" src="assets/origin.svg" width="100%">
+
+### On Xomify right now
+
+<a href="https://xomify.xomware.com"><img alt="What I'm listening to, live from Xomify" src="https://raw.githubusercontent.com/domgiordano/domgiordano/music/now-playing.svg" width="600"></a>
+
+### Apps
+
+| | App | What it does |
+| :-: | --- | --- |
+| <img src="assets/apps/xomify.png" width="36"> | [Xomify](https://xomify.xomware.com) · [iOS](https://testflight.apple.com/join/5CQaJ2mB) | Your Spotify stats, wrapped your way. Top songs, artists, genres. |
+| <img src="assets/apps/xomcloud.png" width="36"> | [XomCloud](https://xomcloud.xomware.com) | Your SoundCloud library, organized. |
+| <img src="assets/apps/xomper.png" width="36"> | [Xomper](https://xomper.xomware.com) | Fantasy football analytics for dynasty leagues. iOS coming soon. |
+| <img src="assets/apps/xomfit.png" width="36"> | [XomFit](https://testflight.apple.com/join/xttcUQwT) · iOS | Social lifting tracker. Challenge friends, follow AI workout plans. |
+| <img src="assets/apps/xomappetit.png" width="36"> | [Xom Appétit](https://xomappetit.xomware.com) · beta | Home-cooking tracker with recipes, ingredients and macros. Rated by three loud chefs. |
+| <img src="assets/apps/today-in-sports.png" width="36"> | [Today In Sports](https://todayinsports.app) | Daily sports history quiz, five questions anchored to today's date. |
+| <img src="assets/apps/armchair-judge.png" width="36"> | [Armchair Judge](https://armchairjudge.com) | Score TV competitions blind, then see how the panel scored it. [DWTS](https://dwts.armchairjudge.com) · [The Traitors](https://traitors.armchairjudge.com) |
+| <img src="assets/apps/curbside.png" width="36"> | [Curbside](https://curbside.xomware.com) | Remember who lives where on your street, on a map you can share. |
+
+**Leagues and pools**
+
+| | App | What it does |
+| :-: | --- | --- |
+| <img src="assets/apps/clt-dynasty.png" width="36"> | [CLT Dynasty](https://clt.dynasty.xomware.com) | The league's home: live standings, playoffs, the World Cup, taxi steals and AI recaps. |
+| <img src="assets/apps/smirnoff-league.png" width="36"> | [Smirnoff League](https://smirnoff-league.com) | A 14-team fantasy league where every zero means a Smirnoff Ice. |
+| <img src="assets/apps/uncle-mikes-pickem.png" width="36"> | [Uncle Mike's Pick Em](https://pickem.xomware.com) | NFL confidence picks, a Game of the Week and a death pool. |
+| <img src="assets/apps/reeses.png" width="36"> | [Reese's Playoff Challenge](https://playoffs.xomware.com) | Draft one player per playoff team and ride them through January. |
+| <img src="assets/apps/sun-god-derby.png" width="36"> | [Sun God Derby](https://derby.xomware.com) | Grant's annual Kentucky Derby pool. Tail or fade his picks. |
 
 **Building with:** TypeScript · Python · Swift · Angular · React · SwiftUI · FastAPI · AWS Lambda + DynamoDB · Terraform · GitHub Actions
 
