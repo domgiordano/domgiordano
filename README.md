@@ -31,7 +31,7 @@ Nights and weekends: apps I actually use, built under [Xomware](https://xomware.
 
 <br><br>
 
-<a href="https://xomify.xomware.com"><img alt="What I'm listening to, live from Xomify" src="https://raw.githubusercontent.com/domgiordano/domgiordano/cards/now-playing.svg" width="80%"></a>
+<a href="https://xomify.xomware.com"><img alt="What I'm listening to, live from Xomify" src="https://raw.githubusercontent.com/domgiordano/domgiordano/cards/now-playing.svg?v=3" width="80%"></a>
 
 <br><br>
 
@@ -74,6 +74,6 @@ Nights and weekends: apps I actually use, built under [Xomware](https://xomware.
 
 <br><br>
 
-<img alt="The last year of contributions as an isometric skyline" src="https://raw.githubusercontent.com/domgiordano/domgiordano/cards/skyline.svg" width="100%">
+<img alt="The last year of contributions as an isometric skyline" src="https://raw.githubusercontent.com/domgiordano/domgiordano/cards/skyline.svg?v=3" width="100%">
 
 </div>
