@@ -13,8 +13,8 @@ CARD_W, CARD_H, GAP = 440, 96, 40
 X0 = (W - 2 * CARD_W - GAP) / 2
 
 CERTS = [
-    ("terraform", "#844FBA", "Terraform Associate (003)", "HASHICORP · 2025"),
-    ("amazonwebservices", "#FF9900", "AWS Cloud Practitioner", "AMAZON WEB SERVICES · 2022"),
+    ("terraform", "#844FBA", "Terraform Associate (003)", "HASHICORP"),
+    ("amazonwebservices", "#FF9900", "AWS Cloud Practitioner", "AMAZON WEB SERVICES"),
 ]
 
 
@@ -49,4 +49,4 @@ def render(t):
 """
 
 
-(ROOT / "assets" / "certs-xomware.svg").write_text(render(XOMWARE))
+(ROOT / "assets" / "certs-xomware-v2.svg").write_text(render(XOMWARE))
