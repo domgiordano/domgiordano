@@ -73,7 +73,7 @@ def counter(weeks, fill, x, y):
     # A week counts as landed when its last tower settles; frames step evenly between landings.
     landed, times, start = 0, [], drop_start(0, 0)
     for w, n in enumerate(per_week):
-        done = drop_start(w, 6) + DROP
+        done = drop_start(w, 0) + DROP * 0.5 + 0.0085
         for s in range(steps):
             times.append((start + (done - start) * (s + 1) / steps, landed + n * (s + 1) / steps))
         landed, start = landed + n, done
@@ -108,11 +108,11 @@ def render(cal):
 
     floor, towers, marker = [], [], ""
     cells = [(w, d, day) for w, wk in enumerate(weeks) for d, day in enumerate(wk["contributionDays"])]
+    floor = [cube(w, d, 1.5, (FLOOR, FLOOR_LINE, FLOOR_LINE)) for w, d, _ in sorted(cells, key=lambda c: (c[1] - c[0], c[0]))]
     # Far to near: higher week index is further back, higher weekday is closer.
     for w, d, day in sorted(cells, key=lambda c: (c[1] - c[0], c[0])):
         n = day["contributionCount"]
         if not n:
-            floor.append(cube(w, d, 1.5, (FLOOR, FLOOR_LINE, FLOOR_LINE)))
             continue
         ratio = min(n / cap, 1)
         z = 5 + 62 * ratio ** 0.6
