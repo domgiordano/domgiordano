@@ -2,10 +2,10 @@
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-W, H = 1200, 400
+W, H = 1200, 450
 BG, BAR, DIM, ACCENT, PROMPT, TEXT = "#0a0a14", "#12121f", "#8a8a9a", "#48cae4", "#00b4d8", "#e8e8f0"
 FONT = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-SIZE, CHAR, LEAD = 18, 10.84, 30  # CHAR is the advance of an 18px monospace glyph (0.6em)
+SIZE, CHAR, LEAD = 21, 12.64, 35  # CHAR is the advance of a 21px monospace glyph (0.6em)
 CYCLE = 22
 
 # (prompt?, text, colour). Prompt lines type out; output lines appear at once, like a real shell.
@@ -65,7 +65,7 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
     <rect width="{W}" height="{H}" fill="{BG}"/>
     <rect width="{W}" height="40" fill="{BAR}"/>
     <circle cx="26" cy="20" r="6" fill="#ff5f57"/><circle cx="46" cy="20" r="6" fill="#febc2e"/><circle cx="66" cy="20" r="6" fill="#28c840"/>
-    <text x="{W / 2}" y="26" text-anchor="middle" font-size="13" letter-spacing="3" fill="{DIM}">XOMWARE // ORIGIN</text>
+    <text x="{W / 2}" y="26" text-anchor="middle" font-size="15" letter-spacing="3" fill="{DIM}">XOMWARE // ORIGIN</text>
     {lines()}
     <rect x="0" y="-80" width="{W}" height="80" fill="url(#scan)">
       <animate attributeName="y" values="-80;{H}" dur="5s" repeatCount="indefinite"/>
@@ -75,4 +75,4 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 """
 
 root = Path(__file__).resolve().parent.parent
-(root / "assets" / "origin-xomware.svg").write_text(svg)
+(root / "assets" / "origin-xomware-v2.svg").write_text(svg)

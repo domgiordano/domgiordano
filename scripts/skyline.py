@@ -83,7 +83,7 @@ def counter(weeks, fill, x, y):
     for i, (t, value) in enumerate(times):
         end = t if i + 1 < len(times) else 0.95
         frames.append(
-            f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="84" font-weight="800" letter-spacing="-3" fill="{fill}" opacity="0">'
+            f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="96" font-weight="800" letter-spacing="-3" fill="{fill}" opacity="0">'
             f'{round(value):,}<animate attributeName="opacity" values="0;1;0" keyTimes="0;{prev:.4f};{end:.4f}" calcMode="discrete" '
             f'dur="{CYCLE}s" repeatCount="indefinite"/></text>'
         )
@@ -161,13 +161,13 @@ def render(cal):
     {"".join(floor)}
     {"".join(towers)}
     {marker}
-    <text x="56" y="118" font-family="{MONO}" font-size="13" letter-spacing="3" fill="{CYAN}">THE LAST YEAR, IN COMMITS</text>
+    <text x="56" y="118" font-family="{MONO}" font-size="15" letter-spacing="3" fill="{CYAN}">THE LAST YEAR, IN COMMITS</text>
     {counter(weeks, "url(#num)", 52, 200)}
-    <text x="56" y="236" font-family="{FONT}" font-size="20" fill="{MUTED}">contributions and counting…</text>
-    <g font-family="{MONO}" font-size="14" fill="{INK}">
-      <text x="56" y="300"><tspan fill="{CYAN}">▲</tspan>  busiest day · {busy_day} · {busiest["contributionCount"]}</text>
-      <text x="56" y="330"><tspan fill="{CYAN}">▲</tspan>  longest streak · {streak(days)} days</text>
-      <text x="56" y="360"><tspan fill="{CYAN}">▲</tspan>  {cal["totalContributions"] / len(days):.0f} a day, on average</text>
+    <text x="56" y="240" font-family="{FONT}" font-size="23" fill="{MUTED}">contributions and counting…</text>
+    <g font-family="{MONO}" font-size="16" fill="{INK}">
+      <text x="56" y="298"><tspan fill="{CYAN}">▲</tspan>  busiest day · {busy_day} · {busiest["contributionCount"]}</text>
+      <text x="56" y="332"><tspan fill="{CYAN}">▲</tspan>  longest streak · {streak(days)} days</text>
+      <text x="56" y="366"><tspan fill="{CYAN}">▲</tspan>  {cal["totalContributions"] / len(days):.0f} a day, on average</text>
     </g>
   </g>
 </svg>

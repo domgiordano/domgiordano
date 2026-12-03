@@ -7,10 +7,10 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
-W, H = 1200, 236
+W, H = 960, 276
 BG, TILE, LINE, CYAN, MUTED = "#0a0a14", "#12121f", "#1f2335", "#00b4d8", "#8a8a9a"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-SIZE, PITCH = 76, 112
+SIZE, PITCH = 92, 128
 
 ROWS = [
     [("TypeScript", "typescript", "#3178C6"), ("Python", "python", "#3776AB"), ("Java", "openjdk", "#ED8B00"),
@@ -26,7 +26,7 @@ def glyph(slug, colour):
     if slug is None:
         return f'<text x="{SIZE / 2}" y="{SIZE / 2 + 4}" text-anchor="middle" font-family="\'Helvetica Neue\', Arial, sans-serif" font-size="26" font-weight="800" fill="{colour}">Az</text>'
     d = re.search(r'<path d="([^"]+)"', (ROOT / "assets" / "stack" / f"{slug}.svg").read_text()).group(1)
-    return f'<g transform="translate({SIZE / 2 - 17} {SIZE / 2 - 24}) scale({34 / 24})" fill="{colour}"><path d="{d}"/></g>'
+    return f'<g transform="translate({SIZE / 2 - 20} {SIZE / 2 - 29}) scale({40 / 24})" fill="{colour}"><path d="{d}"/></g>'
 
 
 def tile(i, name, slug, colour):
@@ -35,7 +35,7 @@ def tile(i, name, slug, colour):
         f'<rect width="{SIZE}" height="{SIZE}" rx="16" fill="{TILE}" stroke="{LINE}"/>'
         f'<rect width="{SIZE}" height="3" y="{SIZE - 3}" rx="1.5" fill="{colour}" opacity="0.8"/>'
         f'{glyph(slug, colour)}'
-        f'<text x="{SIZE / 2}" y="{SIZE - 12}" text-anchor="middle" font-family="{MONO}" font-size="9.5" letter-spacing="0.5" fill="{MUTED}">{escape(name)}</text>'
+        f'<text x="{SIZE / 2}" y="{SIZE - 12}" text-anchor="middle" font-family="{MONO}" font-size="11.5" letter-spacing="0.5" fill="{MUTED}">{escape(name)}</text>'
         f"</g>"
     )
 
@@ -67,13 +67,13 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
   <g clip-path="url(#card)">
     <rect width="{W}" height="{H}" fill="{BG}"/>
     <rect width="{W}" height="{H}" fill="url(#light)"/>
-    <text x="{W / 2}" y="30" text-anchor="middle" font-family="{MONO}" font-size="12" letter-spacing="3" fill="{CYAN}">BUILDING WITH</text>
+    <text x="{W / 2}" y="32" text-anchor="middle" font-family="{MONO}" font-size="14" letter-spacing="3" fill="{CYAN}">BUILDING WITH</text>
     <g mask="url(#fade)">
-      {row(ROWS[0], 46, False)}
-      {row(ROWS[1], 140, True)}
+      {row(ROWS[0], 52, False)}
+      {row(ROWS[1], 162, True)}
     </g>
   </g>
 </svg>
 """
 
-(ROOT / "assets" / "stack-xomware.svg").write_text(svg)
+(ROOT / "assets" / "stack-xomware-v2.svg").write_text(svg)

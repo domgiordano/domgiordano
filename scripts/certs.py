@@ -8,8 +8,8 @@ SANS = "'Helvetica Neue', Arial, sans-serif"
 XOMWARE = dict(bg="#0a0a14", tile="#12121f", line="#1f2335", ink="#f4f3ef", muted="#8a8a9a", accent="#00b4d8", glow="#00b4d8")
 
 ROOT = Path(__file__).resolve().parent.parent
-W, H = 1200, 150
-CARD_W, CARD_H, GAP = 440, 96, 40
+W, H = 960, 170
+CARD_W, CARD_H, GAP = 450, 116, 28
 X0 = (W - 2 * CARD_W - GAP) / 2
 
 CERTS = [
@@ -19,15 +19,15 @@ CERTS = [
 
 
 def card(i, slug, colour, name, issuer, t):
-    x, y = X0 + i * (CARD_W + GAP), 36
+    x, y = X0 + i * (CARD_W + GAP), 40
     d = re.search(r'<path d="([^"]+)"', (ROOT / "assets" / "stack" / f"{slug}.svg").read_text()).group(1)
     # A slow sheen crosses each card, offset so the two don't flash together.
     return f"""<g>
       <rect x="{x}" y="{y}" width="{CARD_W}" height="{CARD_H}" rx="18" fill="{t["tile"]}" stroke="{t["line"]}"/>
-      <rect x="{x + 20}" y="{y + 18}" width="60" height="60" rx="14" fill="{colour}" opacity="0.14"/>
-      <g transform="translate({x + 32} {y + 30}) scale(1.5)" fill="{colour}"><path d="{d}"/></g>
-      <text x="{x + 100}" y="{y + 44}" font-family="{SANS}" font-size="21" font-weight="800" fill="{t["ink"]}">{name}</text>
-      <text x="{x + 100}" y="{y + 68}" font-family="{MONO}" font-size="11" letter-spacing="2" fill="{t["muted"]}">{issuer}</text>
+      <rect x="{x + 22}" y="{y + 22}" width="72" height="72" rx="16" fill="{colour}" opacity="0.14"/>
+      <g transform="translate({x + 37} {y + 37}) scale(1.75)" fill="{colour}"><path d="{d}"/></g>
+      <text x="{x + 114}" y="{y + 54}" font-family="{SANS}" font-size="25" font-weight="800" fill="{t["ink"]}">{name}</text>
+      <text x="{x + 114}" y="{y + 82}" font-family="{MONO}" font-size="13" letter-spacing="2" fill="{t["muted"]}">{issuer}</text>
       <rect x="{x}" y="{y}" width="60" height="{CARD_H}" fill="url(#sheen)" clip-path="url(#c{i})">
         <animate attributeName="x" values="{x - 80};{x + CARD_W + 20};{x + CARD_W + 20}" keyTimes="0;0.35;1" dur="6s" begin="{i * 3}s" repeatCount="indefinite"/>
       </rect>
@@ -43,10 +43,10 @@ def render(t):
       <stop offset="1" stop-color="{t["glow"]}" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <text x="{W / 2}" y="18" text-anchor="middle" font-family="{MONO}" font-size="12" letter-spacing="3" fill="{t["accent"]}">CERTIFIED</text>
+  <text x="{W / 2}" y="20" text-anchor="middle" font-family="{MONO}" font-size="14" letter-spacing="3" fill="{t["accent"]}">CERTIFIED</text>
   {"".join(card(i, *c, t) for i, c in enumerate(CERTS))}
 </svg>
 """
 
 
-(ROOT / "assets" / "certs-xomware-v2.svg").write_text(render(XOMWARE))
+(ROOT / "assets" / "certs-xomware-v3.svg").write_text(render(XOMWARE))
