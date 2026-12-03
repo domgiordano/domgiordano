@@ -54,8 +54,8 @@ def title(pitch, x0, y0):
         on = 0.02 + 0.3 * c / width
         dots = "".join(f'<circle cx="{x0 + c * pitch}" cy="{y0 + r * pitch}" r="{pitch * 0.38:.1f}"/>' for r in rows)
         out.append(
-            f'<g opacity="0">{dots}<animate attributeName="opacity" values="0;0;1;1;0.2;1;0" '
-            f'keyTimes="0;{on:.3f};{on + 0.01:.3f};0.86;0.88;0.9;0.97" dur="10s" repeatCount="indefinite"/></g>'
+            f'<g opacity="0">{dots}<animate attributeName="opacity" values="0;0;1;1;0.2;1;0;0" '
+            f'keyTimes="0;{on:.3f};{on + 0.01:.3f};0.86;0.88;0.9;0.97;1" dur="10s" repeatCount="indefinite"/></g>'
         )
     return "\n    ".join(out), width * pitch
 
