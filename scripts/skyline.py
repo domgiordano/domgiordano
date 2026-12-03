@@ -27,6 +27,7 @@ S = 12
 C, HALF = S * math.cos(math.radians(30)), S * 0.5
 OX, OY = 500, 404
 CYCLE = 14.0
+DROP = 0.06  # fraction of the loop one tower takes to land
 
 QUERY = """query($login: String!) { user(login: $login) { contributionsCollection { contributionCalendar {
   totalContributions weeks { contributionDays { contributionCount date } } } } } }"""
@@ -59,19 +60,34 @@ def cube(w, d, z, colours):
     return poly(left, colours[1]) + poly(right, colours[2]) + poly(top, colours[0])
 
 
-def counter(total, fill, x, y):
-    """The total ticks up alongside the towers, holds, then resets with them. Discrete frames: SVG can't tween text."""
-    frames, n = [], 24
-    for i in range(1, n + 1):
-        p = i / n
-        value = round(total * (1 - (1 - p) ** 3))
-        start = 0.02 + 0.45 * (i - 1) / n
-        end = 0.02 + 0.45 * i / n if i < n else 0.95
+def drop_start(w, d):
+    """Loop fraction when the tower for week w, weekday d starts to fall: a wave sweeping front to back."""
+    return 0.02 + w * 0.0085 + d * 0.0012
+
+
+def counter(weeks, fill, x, y):
+    """Stopwatch-style total that tracks the towers: each frame shows the commits that have landed so far.
+    ~40ms frames, discrete because SVG can't tween text."""
+    per_week = [sum(d["contributionCount"] for d in wk["contributionDays"]) for wk in weeks]
+    total, frames, steps = sum(per_week), [], 4
+    # A week counts as landed when its last tower settles; frames step evenly between landings.
+    landed, times, start = 0, [], drop_start(0, 0)
+    for w, n in enumerate(per_week):
+        done = drop_start(w, 6) + DROP
+        for s in range(steps):
+            times.append((start + (done - start) * (s + 1) / steps, landed + n * (s + 1) / steps))
+        landed, start = landed + n, done
+    times[-1] = (times[-1][0], total)
+    # Frame i holds from the previous frame's time until its own, so exactly one number shows at a time.
+    prev = 0.0001
+    for i, (t, value) in enumerate(times):
+        end = t if i + 1 < len(times) else 0.95
         frames.append(
             f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="84" font-weight="800" letter-spacing="-3" fill="{fill}" opacity="0">'
-            f'{value:,}<animate attributeName="opacity" values="0;1;0" keyTimes="0;{start:.4f};{end:.4f}" calcMode="discrete" '
+            f'{round(value):,}<animate attributeName="opacity" values="0;1;0" keyTimes="0;{prev:.4f};{end:.4f}" calcMode="discrete" '
             f'dur="{CYCLE}s" repeatCount="indefinite"/></text>'
         )
+        prev = t
     return "".join(frames)
 
 
@@ -101,19 +117,19 @@ def render(cal):
         ratio = min(n / cap, 1)
         z = 5 + 62 * ratio ** 0.6
         colours = LEVELS[min(int(ratio * 4), 3)]
-        t0 = 0.02 + w * 0.009
+        t0 = drop_start(w, d)
         towers.append(
             f'<g opacity="0">{cube(w, d, z, colours)}'
-            f'<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{t0:.3f};{t0 + 0.03:.3f};0.95;1" dur="{CYCLE}s" repeatCount="indefinite"/>'
-            f'<animateTransform attributeName="transform" type="translate" values="0 -60;0 -60;0 0;0 0;0 0" '
-            f'keyTimes="0;{t0:.3f};{t0 + 0.03:.3f};0.95;1" dur="{CYCLE}s" repeatCount="indefinite" calcMode="spline" '
-            f'keySplines="0 0 1 1;0.2 0.8 0.3 1;0 0 1 1;0 0 1 1"/></g>'
+            f'<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{t0:.4f};{t0 + DROP * 0.5:.4f};0.95;1" dur="{CYCLE}s" repeatCount="indefinite"/>'
+            f'<animateTransform attributeName="transform" type="translate" values="0 -36;0 -36;0 0;0 0;0 0" '
+            f'keyTimes="0;{t0:.4f};{t0 + DROP:.4f};0.95;1" dur="{CYCLE}s" repeatCount="indefinite" calcMode="spline" '
+            f'keySplines="0 0 1 1;0.16 1 0.3 1;0 0 1 1;0 0 1 1"/></g>'
         )
         if day is busiest:
             x, y = point(w + 0.5, d + 0.5, z)
             lift = min(100, y - 14)
             # Appears once its tower has landed, and clears with the rest at the end of the loop.
-            t1 = t0 + 0.05
+            t1 = t0 + DROP
             marker = (
                 f'<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{t1:.3f};{t1 + 0.02:.3f};0.95;1" '
                 f'dur="{CYCLE}s" repeatCount="indefinite"/>'
@@ -146,7 +162,7 @@ def render(cal):
     {"".join(towers)}
     {marker}
     <text x="56" y="118" font-family="{MONO}" font-size="13" letter-spacing="3" fill="{CYAN}">THE LAST YEAR, IN COMMITS</text>
-    {counter(cal["totalContributions"], "url(#num)", 52, 200)}
+    {counter(weeks, "url(#num)", 52, 200)}
     <text x="56" y="236" font-family="{FONT}" font-size="20" fill="{MUTED}">contributions and counting…</text>
     <g font-family="{MONO}" font-size="14" fill="{INK}">
       <text x="56" y="300"><tspan fill="{CYAN}">▲</tspan>  busiest day · {busy_day} · {busiest["contributionCount"]}</text>

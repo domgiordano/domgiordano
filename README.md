@@ -70,6 +70,10 @@ Nights and weekends: apps I actually use, built under [Xomware](https://xomware.
 
 <br><br>
 
+<a href="https://www.linkedin.com/in/dominick-giordano/details/certifications/"><img alt="Certified: HashiCorp Terraform Associate (003), AWS Certified Cloud Practitioner" src="assets/certs-xomware.svg" width="100%"></a>
+
+<br><br>
+
 <img alt="The last year of contributions as an isometric skyline" src="https://raw.githubusercontent.com/domgiordano/domgiordano/cards/skyline.svg" width="100%">
 
 </div>
