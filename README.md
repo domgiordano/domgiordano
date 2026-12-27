@@ -3,7 +3,7 @@
 <img alt="Dominick Giordano: Xomware app icons riding a conveyor belt under the Xomware X" src="assets/banner-xomware.svg" width="100%">
 
 I build software end to end: web and iOS apps, the APIs behind them, and the cloud they run on.<br>
-Day job: Senior Software Engineer at [Lumist Labs](https://lumistlabs.ai) · work account [@DominickGiordano](https://github.com/DominickGiordano)<br>
+Day job: Senior Forward Deployed Engineer at [Lumist Labs](https://lumistlabs.ai) · work account [@DominickGiordano](https://github.com/DominickGiordano)<br>
 Nights and weekends: apps I actually use, built under [Xomware](https://xomware.com).
 
 <table>
